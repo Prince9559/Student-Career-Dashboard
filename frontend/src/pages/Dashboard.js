@@ -6,15 +6,8 @@ import Sidebar from "../components/Sidebar";
 import StudentForm from "../components/StudentForm";
 import StudentList from "../components/StudentList";
 
-import {
-    getStudents,
-    addStudent,
-    updateStudent,
-    deleteStudent
-} from "../services/studentService";
-
+import {getStudents,addStudent,updateStudent,deleteStudent} from "../services/studentService";
 import { useAuth } from "../context/AuthContext";
-
 import "./Dashboard.css";
 
 function Dashboard() {
@@ -23,10 +16,8 @@ function Dashboard() {
 
     const [students, setStudents] = useState([]);
     const [editingStudent, setEditingStudent] = useState(null);
-
     const [activeSection, setActiveSection] = useState("dashboard");
     const [sidebarOpen, setSidebarOpen] = useState(false);
-
     const [search, setSearch] = useState("");
     const [classFilter, setClassFilter] = useState("");
     const [streamFilter, setStreamFilter] = useState("");
@@ -41,68 +32,49 @@ function Dashboard() {
             setPageLoading(true);
 
             const response = await getStudents(token);
+            const studentData = response.data || response.students || [];
 
-            const studentData =
-                response.data || response.students || [];
-
-            setStudents(
-                Array.isArray(studentData) ? studentData : []
-            );
+            setStudents( Array.isArray(studentData) ? studentData : []);
 
         } catch (error) {
-            toast.error(
-                error.response?.data?.message ||
-                "Unable to fetch students"
-            );
+            toast.error(error.response?.data?.message ||"Unable to fetch students");
         } finally {
             setPageLoading(false);
         }
 
     }, [token]);
 
-    // Load Students
+     
     useEffect(() => {
 
-        if (token) {
+        if (token) 
+        {
             fetchStudents();
         }
 
-    }, [token, fetchStudents]);
+    }, [token, fetchStudents])
 
-    // Add or Update Student
     const handleStudentSubmit = async (studentData) => {
-
         try {
             setLoading(true);
-
-            if (editingStudent) {
-
-                await updateStudent(
-                    editingStudent._id,
-                    studentData,
-                    token
-                );
-
+            if (editingStudent) 
+            {
+                await updateStudent( editingStudent._id,studentData,token);
                 toast.success("Student updated successfully!");
-
                 setEditingStudent(null);
 
             } else {
 
                 await addStudent(studentData, token);
-
                 toast.success("Student registered successfully!");
             }
 
             await fetchStudents();
-
             setActiveSection("all-students");
 
         } catch (error) {
 
-            toast.error(
-                error.response?.data?.message ||
-                "Something went wrong"
+            toast.error(error.response?.data?.message ||"Something went wrong"
             );
 
         } finally {
@@ -110,99 +82,66 @@ function Dashboard() {
         }
     };
 
-    // Edit Student
+     
     const handleEdit = (student) => {
-
-        setEditingStudent(student);
+       setEditingStudent(student);
         setActiveSection("add-student");
 
     };
 
-    // Delete Student
+     
     const handleDelete = async (id) => {
 
         try {
 
             await deleteStudent(id, token);
-
             setStudents((previousStudents) =>
-                previousStudents.filter(
-                    (student) => student._id !== id
-                )
+                previousStudents.filter((student) => student._id !== id)
             );
 
-            if (editingStudent?._id === id) {
+            if (editingStudent?._id === id) 
+            {
                 setEditingStudent(null);
             }
 
             toast.success("Student deleted successfully!");
-
         } catch (error) {
 
-            toast.error(
-                error.response?.data?.message ||
-                "Unable to delete student"
-            );
+            toast.error( error.response?.data?.message ||"Unable to delete student");
 
         }
     };
 
-    // Search and Filter
+     
     const filteredStudents = students.filter((student) => {
+        const matchesSearch = student.studentName?.toLowerCase().includes(search.toLowerCase());
+        const matchesClass = classFilter? student.class === classFilter: true;
+        const matchesStream = streamFilter? student.stream === streamFilter: true;
 
-        const matchesSearch = student.studentName
-            ?.toLowerCase()
-            .includes(search.toLowerCase());
+        const matchesSection =activeSection === "class-xi"? student.class === "XI": activeSection === "class-xii"? student.class === "XII": true;
 
-        const matchesClass = classFilter
-            ? student.class === classFilter
-            : true;
-
-        const matchesStream = streamFilter
-            ? student.stream === streamFilter
-            : true;
-
-        const matchesSection =
-            activeSection === "class-xi"
-                ? student.class === "XI"
-                : activeSection === "class-xii"
-                    ? student.class === "XII"
-                    : true;
-
-        return (
-            matchesSearch &&
-            matchesClass &&
-            matchesStream &&
-            matchesSection
-        );
+        return (matchesSearch &&matchesClass &&matchesStream &&matchesSection);
 
     });
 
-    // Section Heading
+     
     const getHeading = () => {
 
         switch (activeSection) {
 
-            case "add-student":
-                return "Add Student";
+            case "add-student":return "Add Student";
 
-            case "all-students":
-                return "All Students";
+            case "all-students":return "All Students";
 
-            case "class-xi":
-                return "Class XI Students";
+            case "class-xi":return "Class XI Students";
 
-            case "class-xii":
-                return "Class XII Students";
+            case "class-xii":return "Class XII Students";
 
-            default:
-                return "Dashboard";
+            default:return "Dashboard";
         }
     };
 
-    // Change Section
     const handleSectionChange = (section) => {
-
         setActiveSection(section);
         setEditingStudent(null);
         setSearch("");
@@ -215,22 +154,14 @@ function Dashboard() {
 
         <div className="dashboard-layout">
 
-            <Sidebar
-                activeSection={activeSection}
-                onSectionChange={handleSectionChange}
-                isOpen={sidebarOpen}
-                onClose={() => setSidebarOpen(false)}
-            />
+            <Sidebar activeSection={activeSection}onSectionChange={handleSectionChange}isOpen={sidebarOpen}onClose={() => setSidebarOpen(false)}/>
 
             <div className="dashboard-main">
 
-                {/* Top Header */}
+                 
                 <header className="dashboard-topbar">
 
-                    <button
-                        className="menu-toggle"
-                        onClick={() => setSidebarOpen(!sidebarOpen)}
-                    >
+                    <button className="menu-toggle" onClick={() => setSidebarOpen(!sidebarOpen)}>
                         ☰
                     </button>
 
@@ -242,10 +173,10 @@ function Dashboard() {
 
                 </header>
 
-                {/* Main Content */}
+                 
                 <main className="dashboard-page-content">
 
-                    {/* Dashboard Overview */}
+                     
                     {activeSection === "dashboard" && (
 
                         <div className="dashboard-overview">
@@ -296,24 +227,16 @@ function Dashboard() {
 
                             )}
 
-                            {/* Quick Actions */}
+                             
                             <div className="dashboard-quick-action">
 
                                 <h2>Quick Actions</h2>
 
-                                <button
-                                    onClick={() =>
-                                        handleSectionChange("add-student")
-                                    }
-                                >
+                                <button onClick={() =>handleSectionChange("add-student")}>
                                     + Register New Student
                                 </button>
 
-                                <button
-                                    onClick={() =>
-                                        handleSectionChange("all-students")
-                                    }
-                                >
+                                <button onClick={() => handleSectionChange("all-students")}>
                                     View All Students
                                 </button>
 
@@ -323,7 +246,7 @@ function Dashboard() {
 
                     )}
 
-                    {/* Add Student Form */}
+                     
                     {activeSection === "add-student" && (
 
                         <StudentForm
@@ -340,7 +263,7 @@ function Dashboard() {
 
                     )}
 
-                    {/* Students List */}
+                     
                     {[
                         "all-students",
                         "class-xi",
@@ -349,7 +272,7 @@ function Dashboard() {
 
                         <>
 
-                            {/* Search and Filters */}
+                             
                             <div className="student-filters">
 
                                 <input

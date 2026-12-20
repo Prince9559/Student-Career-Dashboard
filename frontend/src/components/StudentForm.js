@@ -34,18 +34,14 @@ function StudentForm({ onSubmit, initialData, isEditing, onCancel, loading }) {
 
     }, [initialData]);
 
-    // Handle Input Changes
+     
     const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value
-        });
+        setFormData({ ...formData,[e.target.name]: e.target.value});
     };
 
-    // Handle Form Submit
+     
     const handleSubmit = (e) => {
         e.preventDefault();
-
         const interestsArray = formData.interests
             .split(",")
             .map((item) => item.trim())
@@ -79,8 +75,7 @@ function StudentForm({ onSubmit, initialData, isEditing, onCancel, loading }) {
                 <div className="student-form-group">
                     <label>Student Name</label>
 
-                    <input
-                        type="text"
+                    <input type="text"
                         name="studentName"
                         placeholder="Enter student name"
                         value={formData.studentName}
@@ -139,11 +134,7 @@ function StudentForm({ onSubmit, initialData, isEditing, onCancel, loading }) {
                 <div className="student-form-buttons">
 
                     <button type="submit" disabled={loading}>
-                        {loading
-                            ? "Please wait..."
-                            : isEditing
-                                ? "Update Student"
-                                : "Register Student"}
+                        {loading ? "Please wait..." : isEditing ? "Update Student" : "Register Student"}
                     </button>
 
                     {isEditing && (
