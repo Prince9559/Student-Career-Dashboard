@@ -12,14 +12,17 @@ function StudentForm({ onSubmit, initialData, isEditing, onCancel, loading }) {
     });
 
     useEffect(() => {
-        if (initialData) 
-            {
+
+        if (initialData) {
             setFormData({
                 studentName: initialData.studentName || "",
                 class: initialData.class || "XI",
                 stream: initialData.stream || "Science PCM",
-                interests: Array.isArray(initialData.interests)  ? initialData.interests.join(", ") : ""
+                interests: Array.isArray(initialData.interests)
+                    ? initialData.interests.join(", ")
+                    : ""
             });
+
         } else {
             setFormData({
                 studentName: "",
@@ -28,24 +31,31 @@ function StudentForm({ onSubmit, initialData, isEditing, onCancel, loading }) {
                 interests: ""
             });
         }
+
     }, [initialData]);
 
+    // Handle Input Changes
     const handleChange = (e) => {
-        setFormData({...formData, [e.target.name]: e.target.value });
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value
+        });
     };
 
+    // Handle Form Submit
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        const interestsArray = formData.interests .split(",").map((item) => item.trim()).filter((item) => item !== "");
+        const interestsArray = formData.interests
+            .split(",")
+            .map((item) => item.trim())
+            .filter((item) => item !== "");
 
-        if (!formData.studentName.trim()) 
-        {
+        if (!formData.studentName.trim()) {
             return;
         }
 
-        if (interestsArray.length === 0) 
-        {
+        if (interestsArray.length === 0) {
             return;
         }
 
@@ -68,13 +78,25 @@ function StudentForm({ onSubmit, initialData, isEditing, onCancel, loading }) {
 
                 <div className="student-form-group">
                     <label>Student Name</label>
-                    <input type="text" name="studentName" placeholder="Enter student name" value={formData.studentName} onChange={handleChange}  required/>
+
+                    <input
+                        type="text"
+                        name="studentName"
+                        placeholder="Enter student name"
+                        value={formData.studentName}
+                        onChange={handleChange}
+                        required
+                    />
                 </div>
 
                 <div className="student-form-group">
                     <label>Class</label>
 
-                    <select name="class" value={formData.class} onChange={handleChange}>
+                    <select
+                        name="class"
+                        value={formData.class}
+                        onChange={handleChange}
+                    >
                         <option value="XI">Class XI</option>
                         <option value="XII">Class XII</option>
                     </select>
@@ -83,7 +105,11 @@ function StudentForm({ onSubmit, initialData, isEditing, onCancel, loading }) {
                 <div className="student-form-group">
                     <label>Stream</label>
 
-                    <select name="stream" value={formData.stream} onChange={handleChange}>
+                    <select
+                        name="stream"
+                        value={formData.stream}
+                        onChange={handleChange}
+                    >
                         <option value="Science PCM">Science PCM</option>
                         <option value="Science PCB">Science PCB</option>
                         <option value="Commerce">Commerce</option>
@@ -95,18 +121,39 @@ function StudentForm({ onSubmit, initialData, isEditing, onCancel, loading }) {
 
                 <div className="student-form-group">
                     <label>Areas of Interest</label>
-                    <input type="text" name="interests" placeholder="e.g. Coding, Sports, Design" value={formData.interests} onChange={handleChange} required/>
-                    <small>Enter multiple interests separated by commas.</small>
+
+                    <input
+                        type="text"
+                        name="interests"
+                        placeholder="e.g. Coding, Sports, Design"
+                        value={formData.interests}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <small>
+                        Enter multiple interests separated by commas.
+                    </small>
                 </div>
 
                 <div className="student-form-buttons">
 
                     <button type="submit" disabled={loading}>
-                        {loading ? "Please wait..." : isEditing ? "Update Student" : "Register Student"}
+                        {loading
+                            ? "Please wait..."
+                            : isEditing
+                                ? "Update Student"
+                                : "Register Student"}
                     </button>
 
                     {isEditing && (
-                        <button type="button" className="cancel-btn" onClick={onCancel}>Cancel</button>
+                        <button
+                            type="button"
+                            className="cancel-btn"
+                            onClick={onCancel}
+                        >
+                            Cancel
+                        </button>
                     )}
 
                 </div>
