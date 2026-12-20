@@ -1,10 +1,8 @@
 const Student = require("../models/Student");
 
-// Add Student
 const addStudent = async (req, res) => {
     try {
         const { studentName, class: studentClass, stream, interests } = req.body;
-
         const student = await Student.create({
             user: req.user.id,
             studentName,
@@ -27,13 +25,9 @@ const addStudent = async (req, res) => {
     }
 };
 
-
-// Get All Students
 const getStudents = async (req, res) => {
     try {
-        const students = await Student.find({
-            user: req.user.id
-        }).sort({ createdAt: -1 });
+        const students = await Student.find({user: req.user.id}).sort({ createdAt: -1 });
 
         res.status(200).json({
             success: true,
@@ -50,15 +44,12 @@ const getStudents = async (req, res) => {
 };
 
 
-// Get Single Student
 const getStudent = async (req, res) => {
     try {
-        const student = await Student.findOne({
-            _id: req.params.id,
-            user: req.user.id
-        });
+        const student = await Student.findOne({_id: req.params.id,user: req.user.id});
 
-        if (!student) {
+        if (!student) 
+        {
             return res.status(404).json({
                 success: false,
                 message: "Student not found"
@@ -79,11 +70,9 @@ const getStudent = async (req, res) => {
 };
 
 
-// Update Student
 const updateStudent = async (req, res) => {
     try {
         const { studentName, class: studentClass, stream, interests } = req.body;
-
         const student = await Student.findOneAndUpdate(
             {
                 _id: req.params.id,
@@ -101,7 +90,8 @@ const updateStudent = async (req, res) => {
             }
         );
 
-        if (!student) {
+        if (!student) 
+        {
             return res.status(404).json({
                 success: false,
                 message: "Student not found"
@@ -123,7 +113,6 @@ const updateStudent = async (req, res) => {
 };
 
 
-// Delete Student
 const deleteStudent = async (req, res) => {
     try {
         const student = await Student.findOneAndDelete({

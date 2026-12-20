@@ -5,7 +5,6 @@ const dotenv = require("dotenv");
 dotenv.config();
 
 const connectDB = require("./config/db");
-
 const studentRoutes = require("./routes/studentRoutes");
 const authRoutes = require("./routes/authRoutes");
 
@@ -14,11 +13,9 @@ const errorMiddleware = require("./middleware/errorMiddleware");
 
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
-// Home Route
 app.get("/", (req, res) => {
     res.status(200).json({
         success: true,
@@ -26,16 +23,10 @@ app.get("/", (req, res) => {
     });
 });
 
-// Authentication Routes
+ 
 app.use("/api/auth", authRoutes);
-
-// Protected Student Routes
 app.use("/api/students", authMiddleware, studentRoutes);
-
-// Error Middleware
 app.use(errorMiddleware);
-
-// Server
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
